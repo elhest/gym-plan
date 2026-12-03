@@ -770,12 +770,12 @@ html[data-theme="photo"] .scene::before{content:"";position:absolute;inset:0;bac
 /* ---------- glass surfaces ---------- */
 html.gx :is(.card:not(.flat),.librow,.libcard,.daycard,.streakhero,.dp:not([aria-pressed="true"]),.iconbtn,header .who,.streakpill,.seg,.face,.tiles>div,.miles>div,.bgsw,.upcoming div,.rules>div){
   background-color:color-mix(in srgb,var(--g-base) var(--g-pct),transparent)!important;
-  background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)!important;
-  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;
+  background-image:linear-gradient(160deg,rgba(255,255,255,var(--g-sheen,.10)),rgba(255,255,255,0) 38%)!important;
+  -webkit-backdrop-filter:var(--g-blur-o,var(--g-blur))!important;backdrop-filter:var(--g-blur-o,var(--g-blur))!important;
   box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),var(--g-drop)!important;
   color:var(--ink);text-shadow:none;border:0}
 html.gx.gl-light :is(.card:not(.flat),.librow,.libcard,.daycard,.streakhero,.dp:not([aria-pressed="true"]),.iconbtn,header .who,.streakpill,.seg,.face,.tiles>div,.miles>div,.bgsw,.upcoming div,.rules>div){
-  background-image:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0) 45%)!important}
+  background-image:linear-gradient(160deg,rgba(255,255,255,var(--g-sheen-l,.45)),rgba(255,255,255,0) 45%)!important}
 html.gx .card.flat,html.gx .kv>div,html.gx .pctrows>div,html.gx .mini-hist div,html.gx .daylist>div,html.gx .bwtag,html.gx .target span{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
 html.gx .tiles>div,html.gx .miles>div{border-radius:20px}
 html.gx .miles>div.got{background-color:var(--gold-soft)!important;color:var(--gold)}
@@ -851,7 +851,7 @@ html.gx .chart text{fill:var(--muted)}
 
 /* calendar strip */
 html.gx .week button{background:color-mix(in srgb,var(--c) 20%,color-mix(in srgb,var(--g-base) var(--g-pct),transparent))!important;color:color-mix(in srgb,var(--c) 45%,var(--ink));
-  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim)!important;border-radius:18px}
+  -webkit-backdrop-filter:var(--g-blur-o,var(--g-blur))!important;backdrop-filter:var(--g-blur-o,var(--g-blur))!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim)!important;border-radius:18px}
 html.gx .week button.missed{background:var(--sunk)!important;color:var(--muted)}
 html.gx .week button.chosen{box-shadow:inset 0 0 0 2px var(--c)!important}
 html.gx .week button.logged{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c))!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)!important}
@@ -1737,7 +1737,9 @@ const THEME={cur:(()=>{try{const v=localStorage.getItem("jj.theme");return THEME
     requestAnimationFrame(moveDockPill);}};
 /* frost opacity slider: overrides the theme's default glass opacity (null = theme default) */
 const FROST={get(){const v=settings?.frost??(()=>{try{return localStorage.getItem("jj.frost");}catch(e){return null;}})();return v==null||v===""?null:Math.max(0,Math.min(95,+v));},
-  apply(v){const r=document.documentElement;if(v==null)r.style.removeProperty("--g-pct");else r.style.setProperty("--g-pct",v+"%");},
+  apply(v){const r=document.documentElement,P=["--g-pct","--g-blur-o","--g-sheen","--g-sheen-l"];if(v==null){P.forEach(k=>r.style.removeProperty(k));return;}
+    const f=v/95;r.style.setProperty("--g-pct",v+"%");r.style.setProperty("--g-blur-o",`blur(${(f*48).toFixed(1)}px) saturate(${(1+f*.6).toFixed(2)})`);
+    r.style.setProperty("--g-sheen",(f*.16).toFixed(3));r.style.setProperty("--g-sheen-l",(f*.5).toFixed(3));},
   set(v){try{v==null?localStorage.removeItem("jj.frost"):localStorage.setItem("jj.frost",String(v));}catch(e){}this.apply(v);},
   def(){const p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--g-pct"));return isFinite(p)?Math.round(p):40;}};
 function moveDockPill(){const pill=document.querySelector(".dock-pill"),a=document.querySelector('nav.tabs a[aria-current="page"]');if(!pill)return;
