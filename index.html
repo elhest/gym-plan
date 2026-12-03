@@ -700,19 +700,19 @@ nav.tabs a.home-tab .homebtn svg{color:#fff!important}
    photo (your own picture). "classic" and "night" keep the old solid look.
    ===================================================================== */
 html.gx{
-  --g-bg:rgba(30,24,22,.36);--g-bg-strong:rgba(26,20,18,.62);--g-rim:rgba(255,255,255,.16);--g-hi:rgba(255,255,255,.26);
+  --g-base:rgb(30,24,22);--g-pct:36%;--g-bg:color-mix(in srgb,var(--g-base) var(--g-pct),transparent);--g-bg-strong:rgba(26,20,18,.62);--g-rim:rgba(255,255,255,.16);--g-hi:rgba(255,255,255,.26);
   --g-blur:blur(26px) saturate(1.4);--g-drop:0 1px 1px rgba(0,0,0,.08),0 18px 44px rgba(0,0,0,.30);
   --ink:#F6F3EF;--muted:rgba(238,233,227,.64);--line:rgba(255,255,255,.12);--sunk:rgba(255,255,255,.08);--surface:rgba(255,255,255,.10);
   --accent:#4C8DFF;--gold-soft:rgba(232,170,60,.20);--gold:#F0B44C;--r:26px;--r-sm:16px;
   --o1:rgba(255,160,90,.55);--o2:rgba(120,140,255,.35);--o3:rgba(255,210,150,.35);
   color-scheme:dark;background:#120e0d}
 html.gx.gl-light{
-  --g-bg:rgba(255,255,255,.40);--g-bg-strong:rgba(255,255,255,.74);--g-rim:rgba(255,255,255,.62);--g-hi:rgba(255,255,255,.9);
+  --g-base:#fff;--g-pct:40%;--g-bg-strong:rgba(255,255,255,.74);--g-rim:rgba(255,255,255,.62);--g-hi:rgba(255,255,255,.9);
   --g-blur:blur(26px) saturate(1.6);--g-drop:0 1px 1px rgba(60,40,20,.05),0 16px 40px rgba(60,40,20,.14);
   --ink:#1E1915;--muted:rgba(46,36,28,.62);--line:rgba(40,28,18,.10);--sunk:rgba(255,255,255,.46);--surface:rgba(255,255,255,.6);
   --gold-soft:rgba(232,170,60,.22);--gold:#B57A08;color-scheme:light}
-html.gx[data-theme="cosmos"]{--accent:#8F7BFF;--g-bg:rgba(14,14,34,.40);--o1:rgba(120,70,255,.45);--o2:rgba(40,110,255,.45);--o3:rgba(200,120,255,.25);background:#04050d}
-html.gx[data-theme="studio"]{--accent:#3D6BFF;--g-bg:rgba(36,32,30,.42);--o1:rgba(110,140,80,.35);--o2:rgba(255,190,140,.25);--o3:rgba(90,120,70,.30);background:#1d1916}
+html.gx[data-theme="cosmos"]{--accent:#8F7BFF;--g-base:rgb(14,14,34);--g-pct:40%;--o1:rgba(120,70,255,.45);--o2:rgba(40,110,255,.45);--o3:rgba(200,120,255,.25);background:#04050d}
+html.gx[data-theme="studio"]{--accent:#3D6BFF;--g-base:rgb(36,32,30);--g-pct:42%;--o1:rgba(110,140,80,.35);--o2:rgba(255,190,140,.25);--o3:rgba(90,120,70,.30);background:#1d1916}
 html.gx[data-theme="sand"]{--accent:#E2672C;--o1:rgba(255,240,215,.75);--o2:rgba(255,200,150,.35);--o3:rgba(255,255,255,.55);background:#c9bfb4}
 html.gx[data-theme="mist"]{--accent:#1479C9;--o1:rgba(190,210,255,.8);--o2:rgba(255,200,230,.45);--o3:rgba(170,235,220,.5);background:#e3ebf7}
 html.gx[data-theme="photo"]{--o1:transparent;--o2:transparent;--o3:transparent;background:#0c0c0e}
@@ -769,7 +769,7 @@ html[data-theme="photo"] .scene::before{content:"";position:absolute;inset:0;bac
 
 /* ---------- glass surfaces ---------- */
 html.gx :is(.card:not(.flat),.librow,.libcard,.daycard,.streakhero,.dp:not([aria-pressed="true"]),.iconbtn,header .who,.streakpill,.seg,.face,.tiles>div,.miles>div,.bgsw,.upcoming div,.rules>div){
-  background-color:var(--g-bg)!important;
+  background-color:color-mix(in srgb,var(--g-base) var(--g-pct),transparent)!important;
   background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)!important;
   -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;
   box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),var(--g-drop)!important;
@@ -850,7 +850,7 @@ html.gx .badge{background:var(--gold-soft);color:var(--gold)}
 html.gx .chart text{fill:var(--muted)}
 
 /* calendar strip */
-html.gx .week button{background:color-mix(in srgb,var(--c) 20%,var(--g-bg))!important;color:color-mix(in srgb,var(--c) 45%,var(--ink));
+html.gx .week button{background:color-mix(in srgb,var(--c) 20%,color-mix(in srgb,var(--g-base) var(--g-pct),transparent))!important;color:color-mix(in srgb,var(--c) 45%,var(--ink));
   -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim)!important;border-radius:18px}
 html.gx .week button.missed{background:var(--sunk)!important;color:var(--muted)}
 html.gx .week button.chosen{box-shadow:inset 0 0 0 2px var(--c)!important}
@@ -916,6 +916,14 @@ html.vt-theme::view-transition-new(root){animation:themeReveal .8s cubic-bezier(
 .themepick .bgsw{padding:5px 5px 7px;gap:5px;font-size:.72rem;transition:transform .4s var(--spring),box-shadow .3s ease}
 .themepick .bgsw i{height:54px;border-radius:12px;background-size:cover;background-position:center}
 .themepick .bgsw:active{transform:scale(.93)}
+.frostrow{display:flex;align-items:center;gap:10px}
+.frostrow input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:28px;background:transparent;touch-action:pan-x}
+.frostrow input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--fp,40%),var(--sunk) var(--fp,40%));box-shadow:inset 0 0 0 1px var(--line)}
+.frostrow input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--fp,40%),var(--sunk) var(--fp,40%))}
+.frostrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .3s var(--spring)}
+.frostrow input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.frostrow input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.frostrow output{min-width:3.2ch;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .themepick .bgsw[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent),0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)!important}
 html.solid .themepick .bgsw[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)!important}
 
@@ -1471,6 +1479,7 @@ function applyDocs(docs){
   const st=docs.find(d=>d.kind==="settings"); settings={...DEFAULTS,...(st||{})}; delete settings.kind; delete settings.id;
   if(settings.bg&&settings.bg!==BG.cur)BG.set(settings.bg);
   if(settings.theme&&settings.theme!==THEME.cur)THEME.set(settings.theme);
+  if(settings.frost!=null)FROST.set(settings.frost);
   if(settings.glass&&settings.glass!==GLASS.cur)GLASS.set(settings.glass);
   renderWho();
 }
@@ -1513,6 +1522,10 @@ document.addEventListener("change",async e=>{const inp=e.target;if(inp.id!=="s-i
     if(j.settings&&typeof j.settings==="object"){settings={...settings,...j.settings};saveSettings();renderWho();}
     sessions=sortS(sessions);inp.value="";closeSheet();render();toast(`Imported ${n} workout${n===1?"":"s"}`);}
   catch(err){toast("That file couldn't be read");}});
+document.addEventListener("input",e=>{const inp=e.target;if(inp.id!=="s-frost")return;const v=+inp.value;
+  FROST.apply(v);inp.style.setProperty("--fp",v/95*100+"%");inp.setAttribute("aria-valuetext",v+"%");const o=document.getElementById("s-frost-v");if(o)o.textContent=v+"%";});
+document.addEventListener("change",e=>{const inp=e.target;if(inp.id!=="s-frost")return;settings.frost=+inp.value;FROST.set(settings.frost);saveSettings();
+  if(!document.querySelector('[data-act="frost-reset"]'))inp.parentElement.insertAdjacentHTML("beforeend",'<button type="button" class="chip" data-act="frost-reset">Reset</button>');});
 document.addEventListener("change",e=>{const inp=e.target;if(inp.id!=="s-bgphoto"||!inp.files?.[0])return;
   const img=new Image(),url=URL.createObjectURL(inp.files[0]);
   img.onload=()=>{URL.revokeObjectURL(url);const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
@@ -1722,6 +1735,11 @@ const THEME={cur:(()=>{try{const v=localStorage.getItem("jj.theme");return THEME
     const sc=document.querySelector(".scene");if(sc)sc.style.backgroundImage=name==="photo"?`url("${BGPHOTO.get()}")`:"";
     const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=t.meta;
     requestAnimationFrame(moveDockPill);}};
+/* frost opacity slider: overrides the theme's default glass opacity (null = theme default) */
+const FROST={get(){const v=settings?.frost??(()=>{try{return localStorage.getItem("jj.frost");}catch(e){return null;}})();return v==null||v===""?null:Math.max(0,Math.min(95,+v));},
+  apply(v){const r=document.documentElement;if(v==null)r.style.removeProperty("--g-pct");else r.style.setProperty("--g-pct",v+"%");},
+  set(v){try{v==null?localStorage.removeItem("jj.frost"):localStorage.setItem("jj.frost",String(v));}catch(e){}this.apply(v);},
+  def(){const p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--g-pct"));return isFinite(p)?Math.round(p):40;}};
 function moveDockPill(){const pill=document.querySelector(".dock-pill"),a=document.querySelector('nav.tabs a[aria-current="page"]');if(!pill)return;
   if(!a||a.classList.contains("home-tab")){pill.classList.add("off");if(a){pill.style.transform=`translateX(${a.offsetLeft}px)`;pill.style.width=a.offsetWidth+"px";}return;}
   pill.classList.remove("off");pill.style.transform=`translateX(${a.offsetLeft}px)`;pill.style.width=a.offsetWidth+"px";}
@@ -1749,6 +1767,7 @@ const BG={cur:(()=>{try{const v=localStorage.getItem("jj.bg");return BG_THEMES[v
     this.onChange&&this.onChange(th.pal);}};
 BG.set(BG.cur);
 THEME.set(THEME.cur);
+try{const f=localStorage.getItem("jj.frost");if(f!=null&&f!=="")FROST.apply(+f);}catch(e){}
 /* liquid background: switched off (plain page) */
 (()=>{const box=document.querySelector(".lava");if(box)box.remove();return;const cv=box.querySelector("canvas.liquid");
   const gl=cv&&(cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"})||cv.getContext("experimental-webgl"));
@@ -2354,6 +2373,7 @@ function settingsSheet(){
     <div class="field"><label class="label" for="s-bar">Barbell weight (kg)</label><input id="s-bar" data-set-k="bar" type="number" min="0" step="0.25" value="${settings.bar}"></div>
     <div class="field"><span class="label">Theme</span><div class="themepick" role="group" aria-label="Theme">${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="bgsw" data-act="set-theme" data-v="${k}" aria-pressed="${THEME.cur===k}"><i class="sw-${k}"${k==="photo"&&BGPHOTO.get()?` style="background-image:url('${BGPHOTO.get()}')"`:""}>${k==="photo"&&!BGPHOTO.get()?"+":""}</i>${t.label}</button>`).join("")}</div>
       <div class="row"><label class="btn ghost sm" for="s-bgphoto" style="cursor:pointer">${BGPHOTO.get()?"Change background photo":"Use my own photo"}</label><input id="s-bgphoto" type="file" accept="image/*" hidden>${BGPHOTO.get()?`<button type="button" class="btn ghost sm" data-act="rm-bgphoto">Remove</button>`:""}</div></div>
+      ${THEMES[THEME.cur].solid?"":(()=>{const f=FROST.get(),v=f??FROST.def();return `<label class="label" for="s-frost" style="margin-top:6px">Frost opacity</label><div class="frostrow"><input id="s-frost" type="range" min="0" max="95" step="1" value="${v}" style="--fp:${v/95*100}%" aria-valuetext="${v}%"><output id="s-frost-v" for="s-frost">${v}%</output>${f!=null?`<button type="button" class="chip" data-act="frost-reset">Reset</button>`:""}</div>`;})()}</div>
     <div class="field"><span class="label">Your data</span><div class="row"><button type="button" class="btn ghost sm" data-act="backup">Back up</button><label class="btn ghost sm" for="s-import" style="cursor:pointer">Import</label><input id="s-import" type="file" accept=".json,application/json" hidden></div><span class="small muted">${mode==="db"?"Synced with your Claude account.":"Saved on this device. Back up now and then."}</span></div>
     <div>${tog("sound","Beep when rest is over")}${tog("vibrate","Vibrate when rest is over")}${tog("awake","Keep screen on during workouts")}</div>
     <button type="button" class="btn" data-act="close-sheet">Done</button></div>`);
@@ -2450,6 +2470,7 @@ document.addEventListener("click",async e=>{
     case "rm-photo":delete settings.photo;saveSettings();renderWho();settingsSheet();break;
     case "set-mode":{MODE.set(b.dataset.v);settings.appearance=b.dataset.v;saveSettings();document.querySelectorAll('[data-act="set-mode"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));break;}
     case "set-theme":{if(b.dataset.v==="photo"&&!BGPHOTO.get()){document.getElementById("s-bgphoto")?.click();break;}switchTheme(b.dataset.v,e);break;}
+    case "frost-reset":{delete settings.frost;FROST.set(null);saveSettings();settingsSheet();break;}
     case "rm-bgphoto":{BGPHOTO.set("");if(THEME.cur==="photo")switchTheme("dusk");settingsSheet();break;}
     case "set-glass":{GLASS.set(b.dataset.v);settings.glass=b.dataset.v;saveSettings();document.querySelectorAll('[data-act="set-glass"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));break;}
     case "set-bg":{BG.set(b.dataset.v);settings.bg=b.dataset.v;saveSettings();document.querySelectorAll('[data-act="set-bg"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));break;}
