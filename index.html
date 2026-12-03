@@ -700,15 +700,15 @@ nav.tabs a.home-tab .homebtn svg{color:#fff!important}
    photo (your own picture). "classic" and "night" keep the old solid look.
    ===================================================================== */
 html.gx{
-  --g-base:rgb(30,24,22);--g-pct:36%;--g-bg:color-mix(in srgb,var(--g-base) var(--g-pct),transparent);--g-bg-strong:rgba(26,20,18,.62);--g-rim:rgba(255,255,255,.16);--g-hi:rgba(255,255,255,.26);
-  --g-blur:blur(26px) saturate(1.4);--g-drop:0 1px 1px rgba(0,0,0,.08),0 18px 44px rgba(0,0,0,.30);
+  --g-base:rgb(30,24,22);--g-pct:36%;--g-bg:color-mix(in srgb,var(--g-base) var(--g-pct),transparent);--g-rim:rgba(255,255,255,.16);--g-hi:rgba(255,255,255,.26);
+  --g-blur:blur(calc(var(--g-f,.4) * 48px)) saturate(calc(1.1 + var(--g-f,.4) * .6)) brightness(1.03);--g-bg-strong:color-mix(in srgb,var(--g-base) calc(28% + var(--g-f,.4) * 52%),transparent);--g-drop:0 1px 1px rgba(0,0,0,.08),0 18px 44px rgba(0,0,0,.30);
   --ink:#F6F3EF;--muted:rgba(238,233,227,.64);--line:rgba(255,255,255,.12);--sunk:rgba(255,255,255,.08);--surface:rgba(255,255,255,.10);
   --accent:#4C8DFF;--gold-soft:rgba(232,170,60,.20);--gold:#F0B44C;--r:26px;--r-sm:16px;
   --o1:rgba(255,160,90,.55);--o2:rgba(120,140,255,.35);--o3:rgba(255,210,150,.35);
   color-scheme:dark;background:#120e0d}
 html.gx.gl-light{
-  --g-base:#fff;--g-pct:40%;--g-bg-strong:rgba(255,255,255,.74);--g-rim:rgba(255,255,255,.62);--g-hi:rgba(255,255,255,.9);
-  --g-blur:blur(26px) saturate(1.6);--g-drop:0 1px 1px rgba(60,40,20,.05),0 16px 40px rgba(60,40,20,.14);
+  --g-base:#fff;--g-pct:40%;--g-rim:rgba(255,255,255,.62);--g-hi:rgba(255,255,255,.9);
+  --g-blur:blur(calc(var(--g-f,.4) * 48px)) saturate(calc(1.1 + var(--g-f,.4) * .7)) brightness(1.03);--g-bg-strong:color-mix(in srgb,var(--g-base) calc(30% + var(--g-f,.4) * 50%),transparent);--g-drop:0 1px 1px rgba(60,40,20,.05),0 16px 40px rgba(60,40,20,.14);
   --ink:#1E1915;--muted:rgba(46,36,28,.62);--line:rgba(40,28,18,.10);--sunk:rgba(255,255,255,.46);--surface:rgba(255,255,255,.6);
   --gold-soft:rgba(232,170,60,.22);--gold:#B57A08;color-scheme:light}
 html.gx[data-theme="cosmos"]{--accent:#8F7BFF;--g-base:rgb(14,14,34);--g-pct:40%;--o1:rgba(120,70,255,.45);--o2:rgba(40,110,255,.45);--o3:rgba(200,120,255,.25);background:#04050d}
@@ -771,7 +771,7 @@ html[data-theme="photo"] .scene::before{content:"";position:absolute;inset:0;bac
 html.gx :is(.card:not(.flat),.librow,.libcard,.daycard,.streakhero,.dp:not([aria-pressed="true"]),.iconbtn,header .who,.streakpill,.seg,.face,.tiles>div,.miles>div,.bgsw,.upcoming div,.rules>div){
   background-color:color-mix(in srgb,var(--g-base) var(--g-pct),transparent)!important;
   background-image:linear-gradient(160deg,rgba(255,255,255,var(--g-sheen,.10)),rgba(255,255,255,0) 38%)!important;
-  -webkit-backdrop-filter:var(--g-blur-o,var(--g-blur))!important;backdrop-filter:var(--g-blur-o,var(--g-blur))!important;
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;
   box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),var(--g-drop)!important;
   color:var(--ink);text-shadow:none;border:0}
 html.gx.gl-light :is(.card:not(.flat),.librow,.libcard,.daycard,.streakhero,.dp:not([aria-pressed="true"]),.iconbtn,header .who,.streakpill,.seg,.face,.tiles>div,.miles>div,.bgsw,.upcoming div,.rules>div){
@@ -806,7 +806,7 @@ html.gx :is(.librow,.libcard,.tiles>div):active{transform:scale(.98)}
 /* ---------- day-coloured hero widgets: tinted glass that glows ---------- */
 html.gx :is(.hero,.nextcard){
   background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--day)) 72%,transparent),color-mix(in srgb,color-mix(in srgb,var(--c,var(--day)) 55%,#000) 70%,transparent))!important;
-  -webkit-backdrop-filter:blur(24px) saturate(1.5)!important;backdrop-filter:blur(24px) saturate(1.5)!important;
+  -webkit-backdrop-filter:blur(calc(var(--g-f,.4) * 40px)) saturate(1.3)!important;backdrop-filter:blur(calc(var(--g-f,.4) * 40px)) saturate(1.3)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.18),0 18px 44px color-mix(in srgb,var(--c,var(--day)) 34%,transparent)!important;border-radius:var(--r)}
 html.gx .hero::before{display:block}
 html.gx :is(.hero,.nextcard) :is(h2,h3,.label,.muted,.sub){color:#fff}
@@ -851,7 +851,7 @@ html.gx .chart text{fill:var(--muted)}
 
 /* calendar strip */
 html.gx .week button{background:color-mix(in srgb,var(--c) 20%,color-mix(in srgb,var(--g-base) var(--g-pct),transparent))!important;color:color-mix(in srgb,var(--c) 45%,var(--ink));
-  -webkit-backdrop-filter:var(--g-blur-o,var(--g-blur))!important;backdrop-filter:var(--g-blur-o,var(--g-blur))!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim)!important;border-radius:18px}
+  -webkit-backdrop-filter:var(--g-blur)!important;backdrop-filter:var(--g-blur)!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim)!important;border-radius:18px}
 html.gx .week button.missed{background:var(--sunk)!important;color:var(--muted)}
 html.gx .week button.chosen{box-shadow:inset 0 0 0 2px var(--c)!important}
 html.gx .week button.logged{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c))!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)!important}
@@ -867,7 +867,7 @@ html.gx header.top .iconbtn:hover svg,html.gx header.top .iconbtn:active svg{tra
 /* ---------- floating glass dock with a gliding pill ---------- */
 html.gx nav.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));
   margin:0 auto;max-width:460px;padding:6px;border-radius:30px;
-  background:var(--g-bg-strong)!important;-webkit-backdrop-filter:blur(30px) saturate(1.6)!important;backdrop-filter:blur(30px) saturate(1.6)!important;
+  background:var(--g-bg-strong)!important;-webkit-backdrop-filter:blur(calc(4px + var(--g-f,.4) * 40px)) saturate(1.5)!important;backdrop-filter:blur(calc(4px + var(--g-f,.4) * 40px)) saturate(1.5)!important;
   box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),0 18px 40px rgba(0,0,0,.32)!important;border:0}
 html.gx nav.tabs .inner{position:relative;align-items:center}
 html.gx nav.tabs a{position:relative;z-index:1;color:var(--muted);padding:7px 0 5px;font-size:.66rem}
@@ -889,13 +889,13 @@ html.gx .dock-pill.off{opacity:0}
 /* ---------- sheet, toast, timer ---------- */
 html.gx .sheet-bg{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html.gx .sheet-body{background-color:var(--g-bg-strong)!important;background-image:linear-gradient(170deg,rgba(255,255,255,.10),transparent 40%)!important;
-  -webkit-backdrop-filter:blur(36px) saturate(1.6)!important;backdrop-filter:blur(36px) saturate(1.6)!important;color:var(--ink);
+  -webkit-backdrop-filter:blur(calc(14px + var(--g-f,.4) * 30px)) saturate(1.5)!important;backdrop-filter:blur(calc(14px + var(--g-f,.4) * 30px)) saturate(1.5)!important;color:var(--ink);
   box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),0 -20px 50px rgba(0,0,0,.35);border-radius:30px 30px 0 0}
 html.gx .sheet-body::before{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 html.gx .sheet-body{animation:sheetUpGx .6s var(--spring) both}
 @keyframes sheetUpGx{from{transform:translateY(100%)}}
 html.gx .toast,html.gx .timer{background-color:var(--g-bg-strong)!important;background-image:none!important;color:var(--ink)!important;
-  -webkit-backdrop-filter:blur(30px) saturate(1.6)!important;backdrop-filter:blur(30px) saturate(1.6)!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),0 14px 34px rgba(0,0,0,.3)!important}
+  -webkit-backdrop-filter:blur(calc(4px + var(--g-f,.4) * 40px)) saturate(1.5)!important;backdrop-filter:blur(calc(4px + var(--g-f,.4) * 40px)) saturate(1.5)!important;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 1px var(--g-rim),0 14px 34px rgba(0,0,0,.3)!important}
 html.gx .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html.gx .timer{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
@@ -1734,13 +1734,11 @@ const THEME={cur:(()=>{try{const v=localStorage.getItem("jj.theme");return THEME
     r.dataset.theme=name;r.classList.toggle("solid",!!t.solid);r.classList.toggle("gx",!t.solid);r.classList.toggle("gl-light",!t.solid&&!t.dark);
     const sc=document.querySelector(".scene");if(sc)sc.style.backgroundImage=name==="photo"?`url("${BGPHOTO.get()}")`:"";
     const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=t.meta;
-    requestAnimationFrame(moveDockPill);}};
+    if(typeof FROST!=="undefined")FROST.apply(FROST.get());requestAnimationFrame(moveDockPill);}};
 /* frost opacity slider: overrides the theme's default glass opacity (null = theme default) */
 const FROST={get(){const v=settings?.frost??(()=>{try{return localStorage.getItem("jj.frost");}catch(e){return null;}})();return v==null||v===""?null:Math.max(0,Math.min(95,+v));},
-  apply(v){const r=document.documentElement,P=["--g-pct","--g-blur-o","--g-sheen","--g-sheen-l"];if(v==null){P.forEach(k=>r.style.removeProperty(k));return;}
-    const f=v/95;r.style.setProperty("--g-pct",v+"%");r.style.setProperty("--g-blur-o",`blur(${(f*48).toFixed(1)}px) saturate(${(1+f*.6).toFixed(2)})`);
-    r.style.setProperty("--g-sheen",(f*.16).toFixed(3));r.style.setProperty("--g-sheen-l",(f*.5).toFixed(3));},
-  set(v){try{v==null?localStorage.removeItem("jj.frost"):localStorage.setItem("jj.frost",String(v));}catch(e){}this.apply(v);},
+  apply(v){const r=document.documentElement;if(v==null)r.style.removeProperty("--g-pct");else r.style.setProperty("--g-pct",v+"%");
+    const f=(v==null?this.def():v)/95;r.style.setProperty("--g-f",f.toFixed(3));r.style.setProperty("--g-sheen",(f*.16).toFixed(3));r.style.setProperty("--g-sheen-l",(f*.5).toFixed(3));},  set(v){try{v==null?localStorage.removeItem("jj.frost"):localStorage.setItem("jj.frost",String(v));}catch(e){}this.apply(v);},
   def(){const p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--g-pct"));return isFinite(p)?Math.round(p):40;}};
 function moveDockPill(){const pill=document.querySelector(".dock-pill"),a=document.querySelector('nav.tabs a[aria-current="page"]');if(!pill)return;
   if(!a||a.classList.contains("home-tab")){pill.classList.add("off");if(a){pill.style.transform=`translateX(${a.offsetLeft}px)`;pill.style.width=a.offsetWidth+"px";}return;}
